@@ -56,3 +56,22 @@ def lancer_application():
 
 if __name__ == "__main__":
     lancer_application()
+
+def modifier_tache(taches):
+    if not taches:
+        print("Aucune tâche à modifier.")
+        return
+    afficher_taches(taches)
+    try:
+        numero = int(input("Numéro de la tâche à modifier : "))
+        if numero < 1 or numero > len(taches):
+            print("Numéro inexistant.")
+            return
+        nouveau_titre = input("Nouveau titre : ").strip()
+        if nouveau_titre == "":
+            print("Le titre ne peut pas être vide.")
+            return
+        taches[numero - 1]["titre"] = nouveau_titre
+        print("Tâche modifiée.")
+    except ValueError:
+        print("Veuillez entrer un numéro valide.")
